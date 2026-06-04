@@ -4,6 +4,8 @@ import '../widgets/bet_form.dart';
 import '../widgets/bet_list.dart';
 import '../widgets/calendar_dashboard.dart';
 import '../widgets/stats_bar.dart';
+import '../widgets/today_matches.dart';
+import '../theme/app_theme.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -34,6 +36,10 @@ class HomeScreen extends StatelessWidget {
               const BetForm(),
               const SizedBox(height: 16),
               const BetList(),
+              const SizedBox(height: 16),
+              const Divider(color: AppTheme.border),
+              const SizedBox(height: 12),
+              const TodayMatches(),
               const SizedBox(height: 24),
             ],
           ),
