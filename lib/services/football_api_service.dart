@@ -24,11 +24,19 @@ class FootballApiService {
 
   Future<List<Match>> getWeeklyFixtures({int? leagueId}) async {
     final now = DateTime.now();
-    final weekFromNow = now.add(const Duration(days: 7));
-    final from = '${now.year}-${_pad(now.month)}-${_pad(now.day)}';
-    final to = '${weekFromNow.year}-${_pad(weekFromNow.month)}-${_pad(weekFromNow.day)}';
-    final leagueParam = leagueId != null ? '&league=$leagueId' : '';
-    return _fetchMatches('/fixtures?from=$from&to=$to$leagueParam', 'weekly_fixtures_$leagueId');
+    final allMatches = <Match>[];
+    final daysToFetch = 7;
+    for (int i = 0; i < daysToFetch; i++) {
+      final day = now.add(Duration(days: i));
+      final dateStr = '${day.year}-${_pad(day.month)}-${_pad(day.day)}';
+      final leagueParam = leagueId != null ? '&league=$leagueId' : '';
+      final cacheKey = 'weekly_${leagueId ?? "all"}_$dateStr';
+      try {
+        final matches = await _fetchMatches('/fixtures?date=$dateStr$leagueParam', cacheKey);
+        allMatches.addAll(matches);
+      } catch (_) {}
+    }
+    return allMatches;
   }
 
   Future<List<Match>> getHeadToHead(int fixtureId) async {

@@ -5,7 +5,7 @@ import '../services/hive_service.dart';
 
 class MatchesProvider extends ChangeNotifier {
   final FootballApiService _api = FootballApiService();
-  final HiveService _hive = HiveService();
+  final HiveService _hive = HiveService.instance;
 
   List<Match> _todayFixtures = [];
   List<Match> _weeklyFixtures = [];

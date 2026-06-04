@@ -15,6 +15,8 @@ const leagues = [
   League(id: 135, name: 'Serie A', shortName: 'Serie A'),
   League(id: 78, name: 'Bundesliga', shortName: 'Bundesliga'),
   League(id: 61, name: 'Ligue 1', shortName: 'Ligue 1'),
+  League(id: 1, name: 'World Cup', shortName: 'World Cup'),
+  League(id: 10, name: 'Friendlies', shortName: 'Friendlies'),
 ];
 
 class LeagueFilterBar extends StatelessWidget {

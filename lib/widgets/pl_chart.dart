@@ -105,9 +105,8 @@ class PLChart extends StatelessWidget {
             touchTooltipData: LineTouchTooltipData(
               getTooltipItems: (touchedSpots) => touchedSpots.map((s) {
                 final pl = s.y;
-                final sign = pl >= 0 ? '+' : '';
                 return LineTooltipItem(
-                  '$sign${pl.toStringAsFixed(0)}',
+                  AppTheme.formatTZS(pl, showCurrency: true),
                   TextStyle(
                     color: pl >= 0 ? AppTheme.winGreen : AppTheme.lossRed,
                     fontWeight: FontWeight.w700,

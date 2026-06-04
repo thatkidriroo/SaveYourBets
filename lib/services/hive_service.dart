@@ -2,10 +2,15 @@ import 'dart:convert';
 import 'package:hive/hive.dart';
 
 class HiveService {
+  HiveService._();
+  static final HiveService instance = HiveService._();
+
   static const _settingsBox = 'app_settings';
 
+  late Box _box;
+
   Future<void> init() async {
-    await Hive.openBox(_settingsBox);
+    _box = await Hive.openBox(_settingsBox);
     await Hive.openBox('api_cache');
   }
 
@@ -22,13 +27,11 @@ class HiveService {
   // --- League Preferences ---
   List<int> getSelectedLeagues() {
     final data = _box.get('selected_leagues');
-    if (data == null) return [39, 140, 135, 78, 61]; // PL, La Liga, Serie A, Bundesliga, Ligue 1
+    if (data == null) return [39, 140, 135, 78, 61];
     final list = jsonDecode(data as String) as List<dynamic>;
     return list.cast<int>();
   }
 
   Future<void> setSelectedLeagues(List<int> leagues) =>
       _box.put('selected_leagues', jsonEncode(leagues));
-
-  Box get _box => Hive.box(_settingsBox);
 }

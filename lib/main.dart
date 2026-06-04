@@ -6,12 +6,14 @@ import 'providers/bet_provider.dart';
 import 'providers/matches_provider.dart';
 import 'providers/stats_provider.dart';
 import 'screens/main_shell.dart';
+import 'services/hive_service.dart';
 import 'theme/app_theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await dotenv.load();
   await Hive.initFlutter();
+  await HiveService.instance.init();
 
   runApp(
     MultiProvider(

@@ -49,7 +49,7 @@ class Fixture {
     this.elapsed,
   });
 
-  DateTime get dateTime => DateTime.parse(date);
+  DateTime get dateTime => DateTime.parse(date).toLocal();
 
   factory Fixture.fromJson(Map<String, dynamic> json) => Fixture(
     id: json['id'] as int,

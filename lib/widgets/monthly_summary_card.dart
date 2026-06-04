@@ -16,7 +16,6 @@ class MonthlySummaryCard extends StatelessWidget {
     final worstDay = summary['worstDay'] as double;
     final months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     final monthName = months[DateTime.now().month - 1];
-    final plSign = pl >= 0 ? '+' : '';
     final plColor = pl >= 0 ? AppTheme.winGreen : AppTheme.lossRed;
 
     return Container(
@@ -46,7 +45,7 @@ class MonthlySummaryCard extends StatelessWidget {
               _stat('Bets', '$bets', AppTheme.textPrimary),
               _stat('Won', '$wins', AppTheme.winGreen),
               _stat('Lost', '$losses', AppTheme.lossRed),
-              _stat('P&L', '$plSign${pl.toStringAsFixed(0)}', plColor),
+              _stat('P&L', AppTheme.formatTZS(pl, showCurrency: true), plColor),
             ],
           ),
           const SizedBox(height: 10),
@@ -54,8 +53,8 @@ class MonthlySummaryCard extends StatelessWidget {
           const SizedBox(height: 10),
           Row(
             children: [
-              _stat('Best Day', '+${bestDay.toStringAsFixed(0)}', AppTheme.winGreen),
-              _stat('Worst Day', '${worstDay.toStringAsFixed(0)}', AppTheme.lossRed),
+              _stat('Best Day', AppTheme.formatTZS(bestDay, showCurrency: true), AppTheme.winGreen),
+              _stat('Worst Day', AppTheme.formatTZS(worstDay, showCurrency: true), AppTheme.lossRed),
             ],
           ),
         ],

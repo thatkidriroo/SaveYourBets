@@ -76,9 +76,9 @@ class _StatsScreenState extends State<StatsScreen> {
                         Row(children: [
                           _statCard('Win Rate', '${statsProvider.winRate.toStringAsFixed(1)}%', AppTheme.accent, Icons.pie_chart),
                           const SizedBox(width: 8),
-                          _statCard('Biggest Win', '${statsProvider.biggestWin.toStringAsFixed(0)}', AppTheme.winGreen, Icons.emoji_events),
+                          _statCard('Biggest Win', AppTheme.formatTZS(statsProvider.biggestWin, showCurrency: true), AppTheme.winGreen, Icons.emoji_events),
                           const SizedBox(width: 8),
-                          _statCard('Worst Loss', '${statsProvider.worstLoss.toStringAsFixed(0)}', AppTheme.lossRed, Icons.warning_amber),
+                          _statCard('Worst Loss', AppTheme.formatTZS(statsProvider.worstLoss, showCurrency: true), AppTheme.lossRed, Icons.warning_amber),
                         ]),
                       ],
                     ),

@@ -130,4 +130,21 @@ class AppTheme {
     if (pl < 0) return lossRed.withValues(alpha: 0.25);
     return surfaceLight;
   }
+
+  static String formatTZS(double value, {bool showCurrency = false}) {
+    final sign = value >= 0 ? '+' : '';
+    final abs = value.abs();
+    String num;
+    if (abs >= 1000000) {
+      final v = abs / 1000000;
+      num = v == v.roundToDouble() ? '${v.toInt()}M' : '${v.toStringAsFixed(1)}M';
+    } else if (abs >= 1000) {
+      final v = abs / 1000;
+      num = v == v.roundToDouble() ? '${v.toInt()}k' : '${v.toStringAsFixed(1)}k';
+    } else {
+      num = abs.toStringAsFixed(0);
+    }
+    final suffix = showCurrency ? ' TZS' : '';
+    return '$sign$num$suffix';
+  }
 }

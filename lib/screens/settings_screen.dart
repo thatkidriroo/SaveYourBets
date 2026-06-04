@@ -13,7 +13,7 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
-  final _hive = HiveService();
+  final _hive = HiveService.instance;
   final _picker = ImagePicker();
 
   String? _profileImage;
@@ -211,6 +211,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
       {'id': 135, 'name': 'Serie A'},
       {'id': 78, 'name': 'Bundesliga'},
       {'id': 61, 'name': 'Ligue 1'},
+      {'id': 1, 'name': 'World Cup'},
+      {'id': 10, 'name': 'Friendlies'},
     ];
     final selected = _hive.getSelectedLeagues();
 

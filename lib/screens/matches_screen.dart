@@ -21,8 +21,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final provider = context.read<MatchesProvider>();
-      final prefs = provider.getPreferredLeagues();
-      provider.loadWeeklyFixtures(leagueId: prefs.isNotEmpty ? prefs.first : null);
+      provider.loadWeeklyFixtures(leagueId: null);
     });
   }
 

@@ -111,8 +111,7 @@ class CalendarDashboard extends StatelessWidget {
           : isToday
               ? AppTheme.accent.withValues(alpha: 0.4)
               : Colors.transparent;
-      final plSign = pl >= 0 ? '+' : '';
-      final plStr = count > 0 ? '$plSign${pl.toStringAsFixed(0)}' : '';
+      final plStr = count > 0 ? AppTheme.formatTZS(pl) : '';
 
       cells.add(
         GestureDetector(
@@ -136,7 +135,7 @@ class CalendarDashboard extends StatelessWidget {
                   style: TextStyle(
                     color: isToday || isSelected ? AppTheme.accent : AppTheme.textPrimary,
                     fontWeight: isToday || isSelected ? FontWeight.w800 : FontWeight.w500,
-                    fontSize: 13,
+                    fontSize: 14,
                   ),
                 ),
                 if (plStr.isNotEmpty)
@@ -144,7 +143,7 @@ class CalendarDashboard extends StatelessWidget {
                     plStr,
                     style: TextStyle(
                       color: pl >= 0 ? AppTheme.winGreen : AppTheme.lossRed,
-                      fontSize: 9,
+                      fontSize: 10,
                       fontWeight: FontWeight.w700,
                     ),
                   ),

@@ -15,7 +15,6 @@ class StatsBar extends StatelessWidget {
         final lost = provider.totalLost;
         final pl = provider.overallPL;
         final winRate = provider.winRate;
-        final plSign = pl >= 0 ? '+' : '';
         final plColor = pl >= 0 ? AppTheme.winGreen : AppTheme.lossRed;
 
         if (total == 0) {
@@ -35,7 +34,7 @@ class StatsBar extends StatelessWidget {
                 _divider(),
                 _StatItem(
                   label: 'P&L',
-                  value: '$plSign${pl.toStringAsFixed(0)}',
+                  value: AppTheme.formatTZS(pl),
                   color: plColor,
                 ),
                 _divider(),
